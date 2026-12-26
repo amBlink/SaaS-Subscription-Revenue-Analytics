@@ -1,0 +1,3 @@
+# Core analysis uses the Python standard library.
+# Optional chart generation:
+matplotlib>=3.7

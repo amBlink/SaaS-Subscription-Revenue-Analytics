@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const root=__dirname,els=new Map();
+const element=id=>{if(!els.has(id))els.set(id,{value:id==='segment'?'All':'',textContent:'',innerHTML:'',add(){}});return els.get(id)};
+const c=vm.createContext({window:{},document:{getElementById:element},Option:class{}});
+for(const file of ['data/metrics.js','dashboard.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),c);
+assert.equal(element('mrr').textContent,'$29,148');
+assert.equal(element('active').textContent,142);
+element('segment').value='Mid-market';element('segment').onchange();assert.equal(element('mrr').textContent,'$11,501');
+element('month').value='2026-07';element('month').onchange();assert.equal(element('nrr').textContent,'—');
+console.log('Dashboard calculation and filter checks passed.');

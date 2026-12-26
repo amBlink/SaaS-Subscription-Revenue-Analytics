@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revenue Lens | SaaS analytics</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span>R</span><div><strong>Revenue Lens</strong><small>Subscription analytics</small></div></div><small>Simulated SaaS data · USD</small></header>
+<main><section class="intro"><div><h1>Subscription revenue overview</h1><p>Track recurring revenue, subscriber retention and the drivers of MRR growth.</p></div><button id="export">Export monthly CSV</button></section>
+<section class="filters"><label>Customer segment<select id="segment"><option>All</option><option>SMB</option><option>Mid-market</option><option>Enterprise</option></select></label><label>Reporting month<select id="month"></select></label></section>
+<section class="kpis"><article><p>Monthly recurring revenue</p><strong id="mrr">—</strong><small id="growth">—</small></article><article><p>Annualised recurring revenue</p><strong id="arr">—</strong><small>MRR × 12</small></article><article><p>Active subscriptions</p><strong id="active">—</strong><small id="churn">—</small></article><article><p>Net revenue retention</p><strong id="nrr">—</strong><small>Existing customer cohort</small></article></section>
+<div class="panels"><section class="panel"><h2>Monthly recurring revenue</h2><p>Ending MRR across the selected segment</p><div id="trend" class="trend"></div></section><section class="panel"><h2>MRR movements</h2><p>Change in revenue during selected month</p><div id="movements"></div><div id="bridge" class="bridge"></div></section></div>
+<section class="panel"><h2>Monthly subscription performance</h2><div class="table-wrap"><table><thead><tr><th>Month</th><th>MRR</th><th>ARR</th><th>Active</th><th>Churn rate</th><th>NRR</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Revenue Lens · Portfolio analysis using synthetic data</footer></main><script src="data/metrics.js"></script><script src="dashboard.js"></script></body></html>
